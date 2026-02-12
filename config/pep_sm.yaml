@@ -1,0 +1,10 @@
+name: dtri_daur_f1_small_rnaseq
+pep_version: 2.0.0
+sample_table: sm_sample_table.csv
+subsample_table: sm_subsample_table.csv
+
+sample_modifiers:
+  derive:
+      attributes: [path_r1]
+      sources:
+        amarel_r1: /projects/genetics/ellison_lab/data/illumina/smallRNA/dtri_daur/usftp21.novogene.com/raw_data/{fq_r1}

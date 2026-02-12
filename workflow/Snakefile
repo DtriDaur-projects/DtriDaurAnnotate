@@ -1,0 +1,47 @@
+from snakemake.utils import min_version
+import os
+
+min_version("9.4.0")
+
+SP = ["daur","dtri"]
+
+
+configfile: "config/config.yaml"
+
+
+wildcard_constraints:
+    species = "|".join(SP),
+    other_species = "|".join(config.get("ANNOTATIONS_FOR_ORTHOFINDER")),
+    sample = "|".join(sum([list(config.get("TOTAL_RNASEQ").get(x).keys()) for x in SP],[])),
+
+include: "rules/reads.smk"
+include: "rules/hisat2.smk"
+include: "rules/barrnap.smk"
+include: "rules/trnascan.smk"
+include: "rules/braker3.smk"
+include: "rules/omark.smk"
+include: "rules/orthofinder.smk"
+include: "rules/interproscan.smk"
+include: "rules/gene_expression.smk"
+include: "rules/smrna.smk"
+include: "rules/finalize.smk"
+
+rule all:
+    input:
+        rules.collect_read_prep.input,
+        rules.collect_rnaseq_alignment.input,
+        rules.collect_rrna_res.input,
+        rules.collect_trna_res.input,
+        rules.collect_renamed_braker_res.input,
+        rules.collect_omark_results.input,
+        rules.collect_orthology.input,
+        rules.collect_functional_annotation.input,
+        rules.collect_gene_expression_results.input,
+        rules.collect_smrna.input,
+        #rules.finalize.input,
+
+
+
+
+
+

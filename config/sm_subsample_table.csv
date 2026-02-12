@@ -1,0 +1,9 @@
+sample_name,subsample_name,seq_batch,seq_core_id,index_id,index_seq,fq_r1
+daur_ovaries_rep1,a,1,O1,SRi7001,CAGCGT,O1/O1_FKDL210337340-1a_HHCHJDRXY_L1.fq.gz
+daur_testes_rep1,a,1,O2,SRi7002,GATCAC,O2/O2_FKDL210337341-1a_HHCHJDRXY_L1.fq.gz
+dtri_ovaries_rep1,a,1,O3,SRi7003,ACCAGT,O3/O3_FKDL210337342-1a_HHCHJDRXY_L1.fq.gz
+dtri_testes_rep1,a,1,O4,SRi7004,TGCACG,O4/O4_FKDL210337343-1a_HHCHJDRXY_L1.fq.gz
+daurF_x_dtriM_ovaries_rep1,a,1,O5,SRi7005,ACATTA,O5/O5_FKDL210337344-1a_HHCHJDRXY_L1.fq.gz
+daurF_x_dtriM_testes_rep1,a,1,O6,SRi7006,GTGTAG,O6/O6_FKDL210337345-1a_HHCHJDRXY_L1.fq.gz
+daurM_x_dtriF_ovaries_rep1,a,1,O7,SRi7007,CTAGTC,O7/O7_FKDL210337346-1a_HHCHJDRXY_L1.fq.gz
+daurM_x_dtriF_testes_rep1,a,1,O8,SRi7008,TGTGCA,O8/O8_FKDL210337347-1a_HHCHJDRXY_L1.fq.gz

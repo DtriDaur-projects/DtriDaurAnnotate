@@ -1,0 +1,10 @@
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  - r-tidyverse=2.0.0
+  - bioconductor-rtracklayer
+  - bioconductor-plyranges
+  - bioconductor-summarizedexperiment
+  - bioconductor-edger=4.4.0

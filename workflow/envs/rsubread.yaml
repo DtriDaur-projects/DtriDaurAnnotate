@@ -1,0 +1,14 @@
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  - r-tidyverse=2.0.0
+  - bioconductor-biostrings
+  - bioconductor-rtracklayer
+  - bioconductor-plyranges
+  - bioconductor-genomicfeatures
+  - bioconductor-bsgenome
+  - bioconductor-summarizedexperiment
+  - bioconductor-rsubread=2.20.0
+  - bioconductor-txdbmaker

@@ -1,0 +1,191 @@
+# -----------------------------------------------------------------------------
+# genome annotation
+# -----------------------------------------------------------------------------
+SOFTMASKED_GENOMES:
+  daur: /projectsp/f_cee53_1/ellison_lab/matt/DtriDaurMain/DtriDaurTransposons/results/earlgrey-renamed/daur.genome.softmasked.fasta
+  dtri: /projectsp/f_cee53_1/ellison_lab/matt/DtriDaurMain/DtriDaurTransposons/results/earlgrey-renamed/dtri.genome.softmasked.fasta
+
+# this is the gtf that looks more like a transcriptome (ie has transcript, etc)
+EARLGREY_GTF_FOR_QUANT:
+    daur: /projectsp/f_cee53_1/ellison_lab/matt/DtriDaurMain/DtriDaurTransposons/results/earlgrey-renamed/daur.repeats.gtf
+    dtri: /projectsp/f_cee53_1/ellison_lab/matt/DtriDaurMain/DtriDaurTransposons/results/earlgrey-renamed/dtri.repeats.gtf
+
+MITO_GENOME:
+  daur: /projectsp/f_cee53_1/ellison_lab/matt/DtriDaurMain/DtriDaurPBAsm/results/DtriDaurPBAsm_bundle/mitoz/daur/daur/daur.result/daur.daur.megahit.mitogenome.fa.result/daur_daur.megahit.mitogenome.fa_mitoscaf.fa.gbf.fasta
+  dtri: /projectsp/f_cee53_1/ellison_lab/matt/DtriDaurMain/DtriDaurPBAsm/results/DtriDaurPBAsm_bundle/mitoz/dtri/dtri/dtri.result/dtri.dtri.megahit.mitogenome.fa.result/dtri_dtri.megahit.mitogenome.fa_mitoscaf.fa.gbf.fasta
+
+MITO_PEPS:
+  daur: /projectsp/f_cee53_1/ellison_lab/matt/DtriDaurMain/DtriDaurPBAsm/results/DtriDaurPBAsm_bundle/mitoz/daur/daur/daur.result/daur.daur.megahit.mitogenome.fa.result/daur_daur.megahit.mitogenome.fa_mitoscaf.fa.gbf.cds_translation.fasta
+  dtri: /projectsp/f_cee53_1/ellison_lab/matt/DtriDaurMain/DtriDaurPBAsm/results/DtriDaurPBAsm_bundle/mitoz/dtri/dtri/dtri.result/dtri.dtri.megahit.mitogenome.fa.result/dtri_dtri.megahit.mitogenome.fa_mitoscaf.fa.gbf.cds_translation.fasta
+
+MITO_CDS:
+  daur: /projectsp/f_cee53_1/ellison_lab/matt/DtriDaurMain/DtriDaurPBAsm/results/DtriDaurPBAsm_bundle/mitoz/daur/daur/daur.result/daur.daur.megahit.mitogenome.fa.result/daur_daur.megahit.mitogenome.fa_mitoscaf.fa.gbf.cds.fasta
+  dtri: /projectsp/f_cee53_1/ellison_lab/matt/DtriDaurMain/DtriDaurPBAsm/results/DtriDaurPBAsm_bundle/mitoz/dtri/dtri/dtri.result/dtri.dtri.megahit.mitogenome.fa.result/dtri_dtri.megahit.mitogenome.fa_mitoscaf.fa.gbf.cds.fasta
+
+MITO_GBF:
+  daur: /projectsp/f_cee53_1/ellison_lab/matt/DtriDaurMain/DtriDaurPBAsm/results/DtriDaurPBAsm_bundle/mitoz/daur/daur/daur.result/daur.daur.megahit.mitogenome.fa.result/daur_daur.megahit.mitogenome.fa_mitoscaf.fa.gbf
+  dtri: /projectsp/f_cee53_1/ellison_lab/matt/DtriDaurMain/DtriDaurPBAsm/results/DtriDaurPBAsm_bundle/mitoz/dtri/dtri/dtri.result/dtri.dtri.megahit.mitogenome.fa.result/dtri_dtri.megahit.mitogenome.fa_mitoscaf.fa.gbf
+
+
+
+
+
+# rnaseq data
+TOTAL_RNASEQ:
+  daur: 
+    daur_testis_rep1:
+        r1: /projects/genetics/ellison_lab/data/illumina/RNAseq/daur_testes_totalRNA_RNAseq_12_S12_R1_001.fastq.gz
+        r2: /projects/genetics/ellison_lab/data/illumina/RNAseq/daur_testes_totalRNA_RNAseq_12_S12_R2_001.fastq.gz
+    daur_testis_rep2:
+        r1: /projects/genetics/ellison_lab/data/illumina/RNAseq/novogene_20200805/raw_data/auraria_00_testes_totalRNA_1.fq.gz
+        r2: /projects/genetics/ellison_lab/data/illumina/RNAseq/novogene_20200805/raw_data/auraria_00_testes_totalRNA_2.fq.gz
+    daur_ovary_rep1:
+        r1: /projects/genetics/ellison_lab/data/illumina/RNAseq/daur_ovaries_totalRNA_RNAseq_8_S8_R1_001.fastq.gz
+        r2: /projects/genetics/ellison_lab/data/illumina/RNAseq/daur_ovaries_totalRNA_RNAseq_8_S8_R2_001.fastq.gz
+    daur_ovary_rep2:
+        r1: /projects/genetics/ellison_lab/data/illumina/RNAseq/novogene_20200805/raw_data/auraria_00_ovaries_totalRNA_1.fq.gz
+        r2: /projects/genetics/ellison_lab/data/illumina/RNAseq/novogene_20200805/raw_data/auraria_00_ovaries_totalRNA_2.fq.gz
+    daur_embryo_rep1:
+        r1: /projectsp/f_cee53_1/ellison_lab/data/illumina/RNAseq/daur_embryos_totalRNA_RNAseq_6_S6_R1_001.fastq.gz
+        r2: /projectsp/f_cee53_1/ellison_lab/data/illumina/RNAseq/daur_embryos_totalRNA_RNAseq_6_S6_R2_001.fastq.gz
+  dtri:
+    dtri_testis_rep1:
+        r1: /projectsp/f_cee53_1/ellison_lab/matt/data/230923_novogene/01.RawData/Y11/Y11_CKDL230030219-1A_22CGNGLT3_L7_1.fq.gz
+        r2: /projectsp/f_cee53_1/ellison_lab/matt/data/230923_novogene/01.RawData/Y11/Y11_CKDL230030219-1A_22CGNGLT3_L7_2.fq.gz
+    dtri_testis_rep2:
+        r1: /projectsp/f_cee53_1/ellison_lab/matt/data/230923_novogene/01.RawData/Y12/Y12_CKDL230030220-1A_22CGNGLT3_L7_1.fq.gz
+        r2: /projectsp/f_cee53_1/ellison_lab/matt/data/230923_novogene/01.RawData/Y12/Y12_CKDL230030220-1A_22CGNGLT3_L7_2.fq.gz
+    dtri_ovary_rep1:
+        r1: /projectsp/f_cee53_1/ellison_lab/matt/data/230923_novogene/01.RawData/Y5/Y5_CKDL230030213-1A_22CGNGLT3_L7_1.fq.gz
+        r2: /projectsp/f_cee53_1/ellison_lab/matt/data/230923_novogene/01.RawData/Y5/Y5_CKDL230030213-1A_22CGNGLT3_L7_2.fq.gz
+    dtri_ovary_rep2:
+        r1: /projectsp/f_cee53_1/ellison_lab/matt/data/230923_novogene/01.RawData/Y6/Y6_CKDL230030214-1A_22CGNGLT3_L7_1.fq.gz
+        r2: /projectsp/f_cee53_1/ellison_lab/matt/data/230923_novogene/01.RawData/Y6/Y6_CKDL230030214-1A_22CGNGLT3_L7_2.fq.gz
+    dtri_embryo_rep1:
+        r1: /projectsp/f_cee53_1/ellison_lab/data/illumina/RNAseq/dtri_embryos_totalRNA_RNAseq_5_S5_R1_001.fastq.gz
+        r2: /projectsp/f_cee53_1/ellison_lab/data/illumina/RNAseq/dtri_embryos_totalRNA_RNAseq_5_S5_R2_001.fastq.gz
+
+# for braker3
+ATHROPODA_ORTHODB: https://bioinf.uni-greifswald.de/bioinf/partitioned_odb12/Arthropoda.fa.gz
+
+# -----------------------------------------------------------------------------
+# functional annotation with interproscan
+# -----------------------------------------------------------------------------
+INTERPROSCAN_SH: /scratch/mal456/interproscan-5.69-101.0/interproscan.sh
+
+# -----------------------------------------------------------------------------
+# OMA
+# -----------------------------------------------------------------------------
+OMAMER_DB: https://omabrowser.org/All.Jul2024/LUCA.h5
+
+# -----------------------------------------------------------------------------
+# ortholog finding
+# -----------------------------------------------------------------------------
+
+# trying to get similar number of outgroups to Conner et al.
+ANNOTATIONS_FOR_ORTHOFINDER:
+  dmel: GCF_000001215.4
+  dsim: GCF_016746395.2
+  dbia: GCF_025231255.1
+  dele: GCF_018152505.1
+  dkik: GCF_030179895.1
+  dser: GCF_002093755.2
+  djam: GCA_021223805.1
+  dbun: GCA_021223745.1
+  dbir: GCA_021223725.1
+
+# -----------------------------------------------------------------------------
+# smRNA
+# -----------------------------------------------------------------------------
+
+smRNA_MIN_LENGTH: 16
+
+SHORTSTACK_MEM: 128000
+SHORTSTACK_DICERMIN: 20
+SHORTSTACK_DICERMAX: 31
+
+PINGPONGPRO_BINARY: /cache/home/mal456/bin/pingpongpro-v1.0/bin/linux/x86_64/pingpongpro
+
+
+
+# -----------------------------------------------------------------------------
+# singularity containers
+# -----------------------------------------------------------------------------
+FASTQC_CONTAINER: "docker://quay.io/biocontainers/fastqc:0.12.1--hdfd78af_0"
+HISAT2_CONTAINER: "docker://quay.io/biocontainers/hisat2:2.2.1--py38he1b5a44_0"
+FASTP_CONTAINER: "docker://quay.io/biocontainers/fastp:0.22.0--h2e03b76_0"
+SEQKIT_CONTAINER: "docker://quay.io/biocontainers/seqkit:2.8.1--h9ee0642_0"
+SAMTOOLS_CONTAINER: "docker://quay.io/biocontainers/samtools:1.20--h50ea8bc_0"
+BARRNAP_CONTAINER: "docker://quay.io/biocontainers/barrnap:0.9--hdfd78af_4"
+TRNASCAN_CONTAINER: "docker://quay.io/biocontainers/trnascan-se:2.0.9--pl5262h779adbc_1"
+BEDTOOLS_CONTAINER: "docker://quay.io/biocontainers/bedtools:2.30.0--h7d7f7ad_2"
+BRAKER3_CONTAINER: "docker://teambraker/braker3:v3.0.7.5"
+OMARK_CONTAINER: "docker://quay.io/biocontainers/omark:0.3.0--pyh7cba7a3_0"
+ORTHOFINDER_CONTAINER: "docker://quay.io/biocontainers/orthofinder:2.5.5--hdfd78af_2"
+STAR_CONTAINER: "docker://quay.io/biocontainers/star:2.7.11b--h5ca1c30_5"
+TRIMGALORE_CONTAINER: "docker://quay.io/biocontainers/trim-galore:0.6.7--hdfd78af_0"
+SHORTSTACK_CONTAINER: "docker://quay.io/biocontainers/shortstack:3.8.5--hdfd78af_4"
+SUBREAD_CONTAINER: "docker://quay.io/biocontainers/subread:2.0.8--h577a1d6_0"
+BEDGRAPH2BIGWIG_CONTAINER: "docker://quay.io/biocontainers/ucsc-bedgraphtobigwig:472--h9b8f530_1"
+DEEPTOOLS_CONTAINER: "docker://quay.io/biocontainers/deeptools:3.5.5--pyhdfd78af_0"
+HMMER_CONTAINER: "docker://quay.io/biocontainers/hmmer:3.4--h503566f_3"
+
+# SMCPP_CONTAINER: "docker://terhorst/smcpp@sha256:56798c7d78b1518382253ab8c953e4afd2c7dcc1cdae1b7e4ccbfeccd3e65647"
+# NANOPACK_CONTAINER: "docker://quay.io/biocontainers/nanopack:1.1.1--hdfd78af_0"
+# PBMM2_CONTAINER: "docker://quay.io/biocontainers/pbmm2:1.14.99--h9ee0642_0"
+# MINIMAP2_CONTAINER: "docker://quay.io/biocontainers/minimap2:2.24--h5bf99c6_0"
+# MINIMAP2_UPDATED_CONTAINER: "docker://quay.io/biocontainers/minimap2:2.28--h577a1d6_4"
+# BWAMEM2_CONTAINER: "docker://quay.io/biocontainers/bwa-mem2:2.2.1--h9a82719_1"
+# PICARD_CONTAINER: "docker://quay.io/biocontainers/picard:3.0.0--hdfd78af_1"
+# BCFTOOLS_CONTAINER: "docker://quay.io/biocontainers/bcftools:1.21--h8b25389_0"
+# WHATSHAP_CONTAINER: "docker://quay.io/biocontainers/whatshap:2.3--py311h2a4ad6c_2"
+# SNIFFLES2_CONTAINER: "docker://quay.io/biocontainers/sniffles:2.4--pyhdfd78af_0"
+# PBSV_CONTAINER: "docker://quay.io/biocontainers/pbsv:2.9.0--h9ee0642_0"
+# CUTESV_CONTAINER: "docker://quay.io/biocontainers/cutesv:2.1.1--pyhdfd78af_0"
+# NPINV_CONTAINER: "docker://quay.io/biocontainers/npinv:1.24--py312h7e72e81_6"
+# KMC_CONTAINER: "docker://quay.io/biocontainers/kmc:3.2.4--h6dccd9a_2"
+# MASH_CONTAINER: "docker://quay.io/biocontainers/mash:2.3--hd3113c8_6"
+# WFMASH_CONTAINER: "docker://quay.io/biocontainers/wfmash:0.21.0--h11f254b_0"
+# MUMMER4_CONTAINER: "docker://quay.io/biocontainers/mummer4:4.0.0rc1--pl5321h1b792b2_2"
+# FREEBAYES_CONTAINER: "docker://quay.io/biocontainers/freebayes:1.3.8--h6a68c12_2"
+# MAFFT_CONTAINER: "docker://quay.io/biocontainers/mafft:7.525--h031d066_1"
+# VCFTOOLS_CONTAINER: "docker://quay.io/biocontainers/vcftools:0.1.16--pl5321hdcf5f25_11"
+# VCFLIB_CONTAINER: "docker://quay.io/biocontainers/vcflib:1.0.10--hdcf5f25_1"
+# COOLER_CONTAINER: "docker://quay.io/biocontainers/cooler:0.10.2--pyhdfd78af_0"
+# HICTK_CONTAINER: "docker://quay.io/biocontainers/hictk:1.0.0--h636cda1_2"
+# PLINK_CONTAINER: "docker://quay.io/biocontainers/plink:1.90b6.21--h031d066_5"
+# MINIPROT_CONTAINER: "docker://quay.io/biocontainers/miniprot:0.13--he4a0461_1"
+# REPEATMASKER_CONTAINER: "docker://quay.io/biocontainers/repeatmasker:4.1.7p1--pl5321hdfd78af_1"
+# CLIPKIT_CONTAINER: "docker://quay.io/biocontainers/clipkit:2.3.0--pyhdfd78af_0"
+# IQTREE_CONTAINER: "docker://quay.io/biocontainers/iqtree:2.3.6--hdbdd923_0"
+# PRIMER3_CONTAINER: "docker://quay.io/biocontainers/primer3:2.6.1--pl5321hdbdd923_5"
+# ISPCR_CONTAINER: "docker://quay.io/biocontainers/ispcr:33--h516909a_1"
+# HTSEQ_CONTAINER: "docker://quay.io/biocontainers/htseq:2.0.5--py39hd5189a5_1"
+# EXONERATE_CONTAINER: "docker://quay.io/biocontainers/exonerate:2.4.0--hb9387b2_1"
+# AGAT_CONTAINER: "docker://quay.io/biocontainers/agat:1.4.1--pl5321hdfd78af_0"
+# BLAST_CONTAINER: "docker://quay.io/biocontainers/blast:2.16.0--hc155240_2"
+# MMSEQS2_CONTAINER: "docker://quay.io/biocontainers/mmseqs2:15.6f452--pl5321h6a68c12_3"
+# PGGB_CONTAINER: "docker://ghcr.io/pangenome/pggb:2024112516190075f7a5"
+# GFFCOMPARE_CONTAINER: "docker://quay.io/biocontainers/gffcompare:0.12.6--h9948957_4"
+# GFFREAD_CONTAINER: "docker://quay.io/biocontainers/gffread:0.12.7--h077b44d_6"
+# MACSE_CONTAINER: "docker://quay.io/biocontainers/macse:2.07--hdfd78af_0"
+# STELLER_CONTAINER: "docker://kristinebilgrav/steller@sha256:bfa577015499192d83e1f4a100488e50c1c019b7045e025e88923752126af5f3"
+# BOWTIE1_CONTAINER: "docker://quay.io/biocontainers/bowtie:1.3.1--py312hf8dbd9f_10"
+# MITOZ_CONTAINER: "docker://quay.io/biocontainers/mitoz:3.6--pyhdfd78af_1"
+# HYPHY_CONTAINER: "docker://quay.io/biocontainers/hyphy:2.5.65--he91c24d_1"
+# PHYPHY_CONTAINER: "docker://quay.io/biocontainers/phyphy:0.4.3--py_0"
+# NGMLR_CONTAINER: "docker://quay.io/biocontainers/ngmlr:0.2.7--h077b44d_9"
+# WINNOWMAP_CONTAINER: "docker://quay.io/biocontainers/winnowmap:2.03--h5ca1c30_3"
+# MEMESUITE_CONTAINER: "docker://memesuite/memesuite:5.5.4"
+# UCSCWIGTOBIGWIG_CONTAINER: "docker://quay.io/biocontainers/ucsc-wigtobigwig:472--h664eb37_2"
+# MERYL_CONTAINER: "docker://quay.io/biocontainers/meryl:1.4.1--h9948957_2"
+# VG_CONTAINER: "docker://quay.io/vgteam/vg:v1.64.1"
+# BBMAP_CONTAINER: "docker://quay.io/biocontainers/bbmap:39.19--he5f24ec_0"
+# HIFIASM_CONTAINER: "docker://quay.io/biocontainers/hifiasm:0.19.8--h43eeafb_0"
+# KMC_CONTAINER: "docker://quay.io/biocontainers/kmc:3.2.4--h6dccd9a_2"
+# TRANSPOSONPSI_CONTAINER: "docker://quay.io/biocontainers/transposonpsi:1.0.0--hdfd78af_3"
+# STRINGDECOMPOSER_CONTAINER: "docker://quay.io/biocontainers/stringdecomposer:1.1.2--py310h184ae93_4"
+# HELIANO_CONTAINER: "docker://quay.io/biocontainers/heliano:1.2.1--hdfd78af_0"
+# FASTA36_CONTAINER: "docker://quay.io/biocontainers/fasta3:36.3.8i--h7b50bb2_2"
+
+
