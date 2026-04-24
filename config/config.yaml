@@ -2,29 +2,29 @@
 # genome annotation
 # -----------------------------------------------------------------------------
 SOFTMASKED_GENOMES:
-  daur: /projectsp/f_cee53_1/ellison_lab/matt/DtriDaurMain/DtriDaurTransposons/results/earlgrey-renamed/daur.genome.softmasked.fasta
-  dtri: /projectsp/f_cee53_1/ellison_lab/matt/DtriDaurMain/DtriDaurTransposons/results/earlgrey-renamed/dtri.genome.softmasked.fasta
+  daur: /projectsp/f_cee53_1/ellison_lab/matt/DtriDaurMain/GenomeAsmPaper/DtriDaurTransposons/results/earlgrey-renamed/daur.genome.softmasked.fasta
+  dtri: /projectsp/f_cee53_1/ellison_lab/matt/DtriDaurMain/GenomeAsmPaper/DtriDaurTransposons/results/earlgrey-renamed/dtri.genome.softmasked.fasta
 
 # this is the gtf that looks more like a transcriptome (ie has transcript, etc)
 EARLGREY_GTF_FOR_QUANT:
-    daur: /projectsp/f_cee53_1/ellison_lab/matt/DtriDaurMain/DtriDaurTransposons/results/earlgrey-renamed/daur.repeats.gtf
-    dtri: /projectsp/f_cee53_1/ellison_lab/matt/DtriDaurMain/DtriDaurTransposons/results/earlgrey-renamed/dtri.repeats.gtf
+    daur: /projectsp/f_cee53_1/ellison_lab/matt/DtriDaurMain/GenomeAsmPaper/DtriDaurTransposons/results/earlgrey-renamed/daur.repeats.gtf
+    dtri: /projectsp/f_cee53_1/ellison_lab/matt/DtriDaurMain/GenomeAsmPaper/DtriDaurTransposons/results/earlgrey-renamed/dtri.repeats.gtf
 
 MITO_GENOME:
-  daur: /projectsp/f_cee53_1/ellison_lab/matt/DtriDaurMain/DtriDaurPBAsm/results/DtriDaurPBAsm_bundle/mitoz/daur/daur/daur.result/daur.daur.megahit.mitogenome.fa.result/daur_daur.megahit.mitogenome.fa_mitoscaf.fa.gbf.fasta
-  dtri: /projectsp/f_cee53_1/ellison_lab/matt/DtriDaurMain/DtriDaurPBAsm/results/DtriDaurPBAsm_bundle/mitoz/dtri/dtri/dtri.result/dtri.dtri.megahit.mitogenome.fa.result/dtri_dtri.megahit.mitogenome.fa_mitoscaf.fa.gbf.fasta
+  daur: /projectsp/f_cee53_1/ellison_lab/matt/DtriDaurMain/GenomeAsmPaper/DtriDaurPBAsm/results/DtriDaurPBAsm_bundle/mitoz/daur/daur/daur.result/daur.daur.megahit.mitogenome.fa.result/daur_daur.megahit.mitogenome.fa_mitoscaf.fa.gbf.fasta
+  dtri: /projectsp/f_cee53_1/ellison_lab/matt/DtriDaurMain/GenomeAsmPaper/DtriDaurPBAsm/results/DtriDaurPBAsm_bundle/mitoz/dtri/dtri/dtri.result/dtri.dtri.megahit.mitogenome.fa.result/dtri_dtri.megahit.mitogenome.fa_mitoscaf.fa.gbf.fasta
 
 MITO_PEPS:
-  daur: /projectsp/f_cee53_1/ellison_lab/matt/DtriDaurMain/DtriDaurPBAsm/results/DtriDaurPBAsm_bundle/mitoz/daur/daur/daur.result/daur.daur.megahit.mitogenome.fa.result/daur_daur.megahit.mitogenome.fa_mitoscaf.fa.gbf.cds_translation.fasta
-  dtri: /projectsp/f_cee53_1/ellison_lab/matt/DtriDaurMain/DtriDaurPBAsm/results/DtriDaurPBAsm_bundle/mitoz/dtri/dtri/dtri.result/dtri.dtri.megahit.mitogenome.fa.result/dtri_dtri.megahit.mitogenome.fa_mitoscaf.fa.gbf.cds_translation.fasta
+  daur: /projectsp/f_cee53_1/ellison_lab/matt/DtriDaurMain/GenomeAsmPaper/DtriDaurPBAsm/results/DtriDaurPBAsm_bundle/mitoz/daur/daur/daur.result/daur.daur.megahit.mitogenome.fa.result/daur_daur.megahit.mitogenome.fa_mitoscaf.fa.gbf.cds_translation.fasta
+  dtri: /projectsp/f_cee53_1/ellison_lab/matt/DtriDaurMain/GenomeAsmPaper/DtriDaurPBAsm/results/DtriDaurPBAsm_bundle/mitoz/dtri/dtri/dtri.result/dtri.dtri.megahit.mitogenome.fa.result/dtri_dtri.megahit.mitogenome.fa_mitoscaf.fa.gbf.cds_translation.fasta
 
 MITO_CDS:
-  daur: /projectsp/f_cee53_1/ellison_lab/matt/DtriDaurMain/DtriDaurPBAsm/results/DtriDaurPBAsm_bundle/mitoz/daur/daur/daur.result/daur.daur.megahit.mitogenome.fa.result/daur_daur.megahit.mitogenome.fa_mitoscaf.fa.gbf.cds.fasta
-  dtri: /projectsp/f_cee53_1/ellison_lab/matt/DtriDaurMain/DtriDaurPBAsm/results/DtriDaurPBAsm_bundle/mitoz/dtri/dtri/dtri.result/dtri.dtri.megahit.mitogenome.fa.result/dtri_dtri.megahit.mitogenome.fa_mitoscaf.fa.gbf.cds.fasta
+  daur: /projectsp/f_cee53_1/ellison_lab/matt/DtriDaurMain/GenomeAsmPaper/DtriDaurPBAsm/results/DtriDaurPBAsm_bundle/mitoz/daur/daur/daur.result/daur.daur.megahit.mitogenome.fa.result/daur_daur.megahit.mitogenome.fa_mitoscaf.fa.gbf.cds.fasta
+  dtri: /projectsp/f_cee53_1/ellison_lab/matt/DtriDaurMain/GenomeAsmPaper/DtriDaurPBAsm/results/DtriDaurPBAsm_bundle/mitoz/dtri/dtri/dtri.result/dtri.dtri.megahit.mitogenome.fa.result/dtri_dtri.megahit.mitogenome.fa_mitoscaf.fa.gbf.cds.fasta
 
 MITO_GBF:
-  daur: /projectsp/f_cee53_1/ellison_lab/matt/DtriDaurMain/DtriDaurPBAsm/results/DtriDaurPBAsm_bundle/mitoz/daur/daur/daur.result/daur.daur.megahit.mitogenome.fa.result/daur_daur.megahit.mitogenome.fa_mitoscaf.fa.gbf
-  dtri: /projectsp/f_cee53_1/ellison_lab/matt/DtriDaurMain/DtriDaurPBAsm/results/DtriDaurPBAsm_bundle/mitoz/dtri/dtri/dtri.result/dtri.dtri.megahit.mitogenome.fa.result/dtri_dtri.megahit.mitogenome.fa_mitoscaf.fa.gbf
+  daur: /projectsp/f_cee53_1/ellison_lab/matt/DtriDaurMain/GenomeAsmPaper/DtriDaurPBAsm/results/DtriDaurPBAsm_bundle/mitoz/daur/daur/daur.result/daur.daur.megahit.mitogenome.fa.result/daur_daur.megahit.mitogenome.fa_mitoscaf.fa.gbf
+  dtri: /projectsp/f_cee53_1/ellison_lab/matt/DtriDaurMain/GenomeAsmPaper/DtriDaurPBAsm/results/DtriDaurPBAsm_bundle/mitoz/dtri/dtri/dtri.result/dtri.dtri.megahit.mitogenome.fa.result/dtri_dtri.megahit.mitogenome.fa_mitoscaf.fa.gbf
 
 
 

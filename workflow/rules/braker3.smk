@@ -1,3 +1,7 @@
+"""
+Thanks gemini for help with perl/awk/sed
+"""
+
 localrules: get_arthropoda_peptides
 # https://bioinf.uni-greifswald.de/bioinf/partitioned_odb12/
 rule get_arthropoda_peptides:
@@ -150,6 +154,7 @@ rule dfam_nhmmscan_expanded_genes:
     not that on pg 21 of the same document, it says nhmmscan generally faster without multithreading
     3 qname
     7 alifrom ; start of the alignment in the query, though the docs call this the target I think that's a typo, based on extracting sequence from these regions on the query and searching them against the DFAM database via dfam website
+        regardless, an approximation of the number of nucleotides that are in the match, assuming no major deletions
     8 alito ; end of the alignment in the query
     1 tname ; name of the target sequence
     13 evalue

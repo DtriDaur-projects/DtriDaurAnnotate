@@ -8,3 +8,4 @@ dependencies:
   - bioconvert=1.1.1
   - perl-bioperl=1.7.8
   - perl-yaml
+  - setuptools<=81
