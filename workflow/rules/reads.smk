@@ -17,8 +17,6 @@ rule fastqc:
         runtime=60,
         mem_mb=20000,
         cpus_per_task=8
-    singularity:
-        config.get("FASTQC_CONTAINER")
     shell:
         """
         mkdir -p {output.odir}
@@ -43,11 +41,9 @@ rule fastp_trim_rnaseq:
         runtime=60,
         mem_mb=20000,
         cpus_per_task=12
-    singularity:
-        config.get("FASTP_CONTAINER")
     shell:
         """
-        fastp --in1 {input.r1} --in2 {input.r2} \
+        pixi run -e fastp fastp --in1 {input.r1} --in2 {input.r2} \
         --out1 {output.r1} --out2 {output.r2} \
         -j {output.json} -h {output.html} \
         -w {threads} -R {wildcards.species}_{wildcards.sample}_fastp

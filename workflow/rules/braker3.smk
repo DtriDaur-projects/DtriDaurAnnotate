@@ -15,42 +15,47 @@ rule get_arthropoda_peptides:
         gunzip {output}.gz
         """
 
+localrules: get_genomes
+rule get_genomes:
+    input:
+        g = lambda wc: config.get("SOFTMASKED_GENOMES").get(wc.species),
+    output:
+        g = temp("results/braker3/{species}.genome.fasta")
+    shell:
+        """
+        cp {input} {output}
+        """
 
 rule braker3:
     input:
         bams = lambda wc: expand(rules.annotation_sort_rnaseq_hisat2.output.bam,species=wc.species,sample=config.get("TOTAL_RNASEQ").get(wc.species)),
         bais = lambda wc: expand(rules.annotation_sort_rnaseq_hisat2.output.bai,species=wc.species,sample=config.get("TOTAL_RNASEQ").get(wc.species)),
-        g = lambda wc: config.get("SOFTMASKED_GENOMES").get(wc.species),
+        #g = lambda wc: config.get("SOFTMASKED_GENOMES").get(wc.species),
+        g = rules.get_genomes.output.g,
         prot = rules.get_arthropoda_peptides.output,
     output:
         odir =  directory("results/braker3/{species}"),
     resources:
-        runtime=60*24*3,
+        runtime=60*12,
         mem_mb=64000,
         cpus_per_task=48,
     threads: 48
-    singularity:
+    container:
         config.get("BRAKER3_CONTAINER")
     params:
         bams = lambda wc, input: ",".join([os.path.realpath(x) for x in input.bams])
     shell:
         """
-
-        GENOME_PATH=$(realpath {input.g})
-        PROTEIN_PATH=$(realpath {input.prot})
-        
         mkdir -p {output.odir}
-        cd {output.odir}
-        
-        cp -r /opt/Augustus/config .
-        export AUGUSTUS_CONFIG_PATH=$(realpath config)
+        cp {input.g} {output.odir}/genome.fasta
 
-        rm -rf braker/
+        cp -r /opt/Augustus/config {output.odir}/augustus_config
+        export AUGUSTUS_CONFIG_PATH=$(realpath {output.odir}/augustus_config)
 
         braker.pl --threads {threads} --species {wildcards.species} \
-            --busco_lineage diptera \
-            --genome $GENOME_PATH --prot_seq $PROTEIN_PATH \
-            --bam {params.bams}
+            --genome {output.odir}/genome.fasta --prot_seq {input.prot} \
+            --bam {params.bams} \
+            --workingdir {output.odir}
         """
 
 rule rename_braker_fa:
@@ -63,8 +68,8 @@ rule rename_braker_fa:
         aa = "results/braker3/{species}.braker.aa.fasta",
         cds = "results/braker3/{species}.braker.codingseq.fasta",
     params:
-        aa = lambda wc, input: input.fa_dir + "/braker/braker.aa",
-        cds = lambda wc, input: input.fa_dir + "/braker/braker.codingseq",
+        aa = lambda wc, input: input.fa_dir + "/braker.aa",
+        cds = lambda wc, input: input.fa_dir + "/braker.codingseq",
     shell:
         """
         awk '{{ gsub(/\*/,""); print }}' {params.aa} | perl -p -e "s/^>/>{wildcards.species}_/g" > {output.aa}
@@ -80,9 +85,7 @@ rule rename_braker_gtf:
     output:
         gtf = "results/braker3/{species}.braker.gtf",
     params:
-        gtf = lambda wc, input: input.dir + "/braker/braker.gtf",
-    conda:
-        "../envs/egdb.yaml"
+        gtf = lambda wc, input: input.dir + "/braker.gtf",
     resources:
         runtime=10,
         mem_mb=8000,
@@ -119,8 +122,6 @@ rule hmmpress_dfam_for_expanded_annotation:
         runtime=60,
         cpus_per_task=1
     threads: 1
-    singularity:
-        config.get("HMMER_CONTAINER")
     shell:
         """
         hmmpress -f {input.hmm}
@@ -137,8 +138,6 @@ rule seqkit_split_expanded_genes_for_nhmmscan:
         runtime=10,
         cpus_per_task=1
     threads: 1
-    singularity:
-        config.get("SEQKIT_CONTAINER")
     params:
         part = te_scan_parts
     shell:
@@ -172,8 +171,6 @@ rule dfam_nhmmscan_expanded_genes:
         runtime=120,
         cpus_per_task=3
     threads: 2
-    singularity:
-        config.get("HMMER_CONTAINER")
     log:
         "results/logs/nhmmscan/{species}.{part}.log"
     shell:
@@ -204,8 +201,6 @@ rule get_te_bp_on_expanded_gene_sets:
         mem_mb=10000,
         cpus_per_task=1,
         runtime=10,
-    conda:
-        "../envs/egdb.yaml",
     script:
         "../scripts/annotation/get_te_bp_on_expanded_gene_set.R"
 
@@ -226,8 +221,6 @@ rule filter_braker_results:
         mem_mb=10000,
         cpus_per_task=1,
         runtime=10,
-    conda:
-        "../envs/egdb.yaml"
     script:
         "../scripts/annotation/filter_braker.R"
 
@@ -238,8 +231,10 @@ rule create_mito_gtf:
         wd = directory("results/cleaned_refs/mito_bioconvert_workdirs/{species}"),
         gtf = "results/cleaned_refs/{species}.mito.gtf",
         gff = "results/cleaned_refs/{species}.mito.gff",
-    conda:
-        "../envs/bioconvert_bioperl.yaml"
+    resources:
+        mem_mb=10000,
+        cpus_per_task=1,
+        runtime=10,
     shell:
         """
         bp_genbank2gff3 -o {output.wd} -y {input.gbf}
@@ -258,8 +253,6 @@ rule create_ref_plus_mito_fa:
     output:
         fa = "results/cleaned_refs/{species}-plus-mito.fasta",
         fai = "results/cleaned_refs/{species}-plus-mito.fasta.fai",
-    singularity:
-        config.get("SAMTOOLS_CONTAINER")
     shell:
         """
         cat {input.fa} > {output.fa}
@@ -296,12 +289,12 @@ rule add_mito_cds_pep_to_filtered_braker:
 
 rule collect_renamed_braker_res:
     input:
-        expand(rules.braker3.output,species=SP),
-        aa = expand("results/braker3/{species}.braker.aa.fasta",species=SP),
-        cds = expand("results/braker3/{species}.braker.codingseq.fasta",species=SP),
-        gtf = expand("results/braker3/{species}.braker.gtf",species=SP),
-        te_bp = expand(rules.get_te_bp_on_expanded_gene_sets.output,species=SP),
-        filter_braker = expand(rules.filter_braker_results.output,species=SP),
+        #expand(rules.braker3.output,species=SP),
+        #aa = expand("results/braker3/{species}.braker.aa.fasta",species=SP),
+        #cds = expand("results/braker3/{species}.braker.codingseq.fasta",species=SP),
+        #gtf = expand("results/braker3/{species}.braker.gtf",species=SP),
+        #te_bp = expand(rules.get_te_bp_on_expanded_gene_sets.output,species=SP),
+        #filter_braker = expand(rules.filter_braker_results.output,species=SP),
         mito_plus_braker = expand(rules.add_mito_cds_pep_to_filtered_braker.output,species=SP),
         new_ref = expand(rules.create_ref_plus_mito_fa.output,species=SP)
 

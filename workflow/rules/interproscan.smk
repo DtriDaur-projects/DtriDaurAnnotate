@@ -11,7 +11,7 @@ rule get_interproscan_sif:
         cpus_per_task = 4,
     shell:
         """
-        singularity build {output.sif} docker://interpro/interproscan:5.69-101.0
+        apptainer build {output.sif} docker://interpro/interproscan:5.69-101.0
         """
 
 rule get_interproscan_data:
@@ -75,7 +75,7 @@ rule interproscan:
         mkdir -p {output.tmp} &&
         mkdir -p {output.out} &&
 
-        singularity exec \
+        apptainer exec \
             -B {input.data}:/opt/interproscan/data \
             -B $(dirname {output.fa}):/input \
             -B {output.tmp}:/temp \

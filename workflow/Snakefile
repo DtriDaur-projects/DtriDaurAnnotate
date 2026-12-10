@@ -16,14 +16,16 @@ wildcard_constraints:
 
 include: "rules/reads.smk"
 include: "rules/hisat2.smk"
+include: "rules/braker3.smk"
 include: "rules/barrnap.smk"
 include: "rules/trnascan.smk"
-include: "rules/braker3.smk"
+
 include: "rules/omark.smk"
 include: "rules/orthofinder.smk"
 include: "rules/interproscan.smk"
 include: "rules/gene_expression.smk"
-include: "rules/smrna.smk"
+#include: "rules/smrna.smk"
+include: "rules/miniprot-for-unannotated.smk"
 include: "rules/finalize.smk"
 
 rule all:
@@ -37,8 +39,10 @@ rule all:
         rules.collect_orthology.input,
         rules.collect_functional_annotation.input,
         rules.collect_gene_expression_results.input,
-        rules.collect_smrna.input,
-        #rules.finalize.input,
+        #rules.collect_smrna.input,
+        rules.finalize.input,
+        rules.collect_miniprot_for_unannotated.input,
+        rules.collect_spaln_for_unannotated.input,
 
 
 

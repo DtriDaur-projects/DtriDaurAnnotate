@@ -7,8 +7,6 @@ rule annotation_hisat2_index:
         runtime=10,
         mem_mb=12000,
         cpus_per_task=64,
-    singularity:
-        config.get("HISAT2_CONTAINER")
     log:
         err = "results/logs/hisat2_index/{species}.err",
         out = "results/logs/hisat2_index/{species}.out"
@@ -30,8 +28,6 @@ rule annotation_align_rnaseq_hisat2:
         runtime=180,
         mem_mb=24000,
         cpus_per_task=64,
-    singularity:
-        config.get("HISAT2_CONTAINER")
     log:
         err = "results/logs/hisat2_align/{species}_{sample}.err",
         out = "results/logs/hisat2_align/{species}_{sample}.out"
@@ -55,8 +51,6 @@ rule annotation_sort_rnaseq_hisat2:
         runtime=60,
         mem_mb=128000,
         cpus_per_task=64,
-    singularity:
-        config.get("SAMTOOLS_CONTAINER")
     shell:
         """
         samtools sort -@ {resources.cpus_per_task} -o {output.bam} {input.sam} &&

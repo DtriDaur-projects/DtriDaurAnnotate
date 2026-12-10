@@ -9,25 +9,25 @@ library(Biostrings)
 # genes
 txome <- ifelse(exists("snakemake"),
                 snakemake@input$gtf,
-                "results/braker3/daur.braker.gtf") |>
+                "results/braker3/dtri.braker.gtf") |>
   read_gff()
 
 aa <- ifelse(exists("snakemake"),
              snakemake@input$aa,
-             "results/braker3/daur.braker.aa.fasta") |>
+             "results/braker3/dtri.braker.aa.fasta") |>
   readAAStringSet()
 
 cds <- ifelse(exists("snakemake"),
              snakemake@input$cds,
-             "results/braker3/daur.braker.codingseq.fasta") |>
+             "results/braker3/dtri.braker.codingseq.fasta") |>
   readDNAStringSet()
 
 # repeatmasker
-te_gtf <- read_gff(ifelse(exists("snakemake"),snakemake@input$tes,"../DtriDaurTransposons/results/earlgrey-renamed/daur.repeats.gtf"))
+te_gtf <- read_gff(ifelse(exists("snakemake"),snakemake@input$tes,"../DtriDaurTransposons2/results/earlgrey-renamed/dtri.repeats.gtf"))
 te_gtf <- te_gtf |> filter(type=="gene")
 
 # nhmmscan of genes
-te_bp <- read_tsv(ifelse(exists("snakemake"),snakemake@input$te_bp,"results/braker3/nhmmscan/daur.te_bp.tsv.gz"))
+te_bp <- read_tsv(ifelse(exists("snakemake"),snakemake@input$te_bp,"results/braker3/nhmmscan/dtri.te_bp.tsv.gz"))
 
 # ------------------------------------------------------------------------------
 # get list of genes with cds overlapping te
@@ -56,7 +56,8 @@ te_sim <- te_bp |>
 # filter and export
 # ------------------------------------------------------------------------------
 filtered_txome <- txome |>
-  filter((!gene_id %in% te_ol$gene_id) & (!gene_id %in% te_sim$gene_id))
+  #filter(!gene_id %in% te_ol$gene_id) |> # this removes plausibly real multicopy Y chr genes, e.g. Prosbeta copies
+  filter(!gene_id %in% te_sim$gene_id)
 
 
 aa_filt <- aa[names(aa) %in% filtered_txome$transcript_id]

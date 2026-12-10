@@ -1,25 +1,38 @@
-# Snakemake workflow: `DtriDaurAnnotate`
+## Dependencies
 
-This workflow is intended to do several things:
 
-annotate
-    - putatively protein coding genes
-    - tRNAs
-    - rRNAs
+Most deps are installed via pixi.
 
-Run orthofinder
-    
-### singularity
+See lockfile for version details.
 
-Developed with 3.1.0, but any recent version or should work fine.
+Important stuff (infrastructural, for actually running the workflow) are as follows: 
 
-### aria2
+- pixi v0.59.0 (deps below are managed via pixi)
+- snakemake
+- snakemake-executor-plugin-slurm (if running on slurm system)
 
-fast downloader, available via conda or on many hpc systems.
+Some other dependencies must be installed outside of pixi.
+
+- apptainer/singularity
+
+
+## pixi setup
+
+```
+# first time developing the project
+pixi init
+pixi project channel add conda-forge
+pixi project channel add bioconda
+pixi config set --local run-post-link-scripts insecure
+pixi add <pkgs>
+
+# subsequent use
+pixi install
+pixi shell
+```
 
 ## Running on `amarel`
 
 ```
-conda activate smk940
-snakemake --use-conda --use-singularity --use-envmodules --executor slurm --default-resources slurm_partition=genetics_1 --jobs 100 -kpn
+snakemake --use-apptainer --executor slurm --default-resources slurm_partition=main --jobs 100 --latency-wait 12 -kpn
 ```

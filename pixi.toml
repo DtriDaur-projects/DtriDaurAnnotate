@@ -1,0 +1,57 @@
+[workspace]
+channels = ["conda-forge", "bioconda"]
+name = "DtriDaurAnnotate"
+platforms = ["linux-64"]
+version = "0.1.0"
+
+[tasks]
+
+[dependencies]
+snakemake = "==9.26.0"
+snakemake-executor-plugin-slurm = "*"
+r-tidyverse = "=2.0.0"
+fastqc = ">=0.12.1,<0.13"
+hisat2 = ">=2.2.3,<3"
+bioconductor-biostrings = ">=2.70.1,<3"
+hmmer = ">=3.4,<4"
+seqkit = "=2.13.0"
+bioconductor-genomicfeatures = ">=1.54.1,<2"
+bioconvert = "==1.1.1"
+perl-bioperl = "==1.7.8"
+perl-yaml = ">=1.30,<2"
+setuptools = "<=81"
+barrnap = "=0.9"
+trnascan-se = ">=2.0.13,<3"
+orthofinder = ">=3.1.5,<4"
+ncbi-datasets-cli = "18.7.0.*"
+bioconductor-rsubread = ">=2.16.1,<3"
+"bioconductor-org.dm.eg.db" = ">=3.18.0,<4"
+"bioconductor-txdb.dmelanogaster.ucsc.dm6.ensgene" = ">=3.12.0,<4"
+bioconductor-deseq2 = ">=1.42.0,<2"
+"bioconductor-go.db" = ">=3.18.0,<4"
+samtools = ">=1.21,<2"
+bioconductor-plyranges = ">=1.22.0,<2"
+miniprot = ">=0.13,<0.14"
+spaln = ">=3.0.6,<4"
+agat = ">=1.7.0,<2"
+
+[feature.fastp.dependencies]
+fastp = "=0.22.0"
+
+[feature.braker3.dependencies]
+braker3 = ">=3.0.7"
+compleasm = "*"
+
+[feature.txdb.dependencies]
+bioconductor-txdbmaker = ">=1.6.2,<2"
+r-tidyverse = ">=2.0.0,<3"
+bioconductor-plyranges = ">=1.22.0,<2"
+bioconductor-biostrings = ">=2.70.1,<3"
+bioconductor-rsubread = ">=2.16.1,<3"
+bioconductor-genomicfeatures = ">=1.54.1,<2"
+bioconductor-summarizedexperiment = "*"
+
+[environments]
+braker3 = { features = ["braker3"], no-default-feature = true}
+txdb = { features = ["txdb"], no-default-feature = true}
+fastp = { features = ["fastp"], no-default-feature = true}

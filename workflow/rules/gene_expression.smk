@@ -72,18 +72,35 @@ rule star_align_genome:
         gzip -c {output.unmappedr2} > {output.unmappedr2gz}
         """
 
-rule get_se_from_star_via_rsubread:
+rule make_txdb:
     input:
         genes = rules.add_mito_cds_pep_to_filtered_braker.output.gtf,
         trna = "results/trnascan/{species}.trna.renamed.gtf",
         rrna = "results/barrnap/{species}.rrna.renamed.gtf",
         tes = lambda wc: config.get("EARLGREY_GTF_FOR_QUANT").get(wc.species),
+    output:
+        txdb = "results/gene_expression/{species}.txdb.sqlite"
+    resources:
+        runtime=60,
+        mem_mb=16000,
+        cpus_per_task=1
+    shell:
+        """
+        pixi run -e txdb Rscript workflow/scripts/gene_expression/make_txdb.R {input.genes} {input.rrna} {input.trna} {input.tes} {output.txdb}
+        """
+
+
+rule get_se_from_star_via_rsubread:
+    input:
+        txdb = rules.make_txdb.output.txdb,
+        #genes = rules.add_mito_cds_pep_to_filtered_braker.output.gtf,
+        #trna = "results/trnascan/{species}.trna.renamed.gtf",
+        #rrna = "results/barrnap/{species}.rrna.renamed.gtf",
+        #tes = lambda wc: config.get("EARLGREY_GTF_FOR_QUANT").get(wc.species),
         bams = lambda wc: expand(rules.star_align_genome.output.bam,species=wc.species, sample = config.get("TOTAL_RNASEQ").get(wc.species)),
     output:
         rds = "results/gene_expression/summarized-experiment-star/{species}.se.rds",
         fc = "results/gene_expression/summarized-experiment-star/{species}.featurecounts.rds"
-    conda:
-        "../envs/rsubread.yaml"
     params:
         rsubread_strand = 2,
     resources:
@@ -91,7 +108,7 @@ rule get_se_from_star_via_rsubread:
         runtime=120,
         cpus_per_task=48
     script:
-        "../scripts/gene_expression/get_se_from_star_via_rsubread.R" 
+        "../scripts/gene_expression/get_se_from_star_via_rsubread_v2.R" 
 
 rule get_tpm:
     input:

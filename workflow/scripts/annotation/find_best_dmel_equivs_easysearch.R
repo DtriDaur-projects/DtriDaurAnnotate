@@ -2,7 +2,7 @@ library(tidyverse)
 library(Biostrings)
 fl <- ifelse(exists('snakemake'),snakemake@input$tsv,"results/annotation/dmel_equivs/dmel_equivs_easysearch.unfilt.tsv")
 
-lkup <- read_tsv("https://ftp.flybase.net/releases/FB2024_04/precomputed_files/genes/fbgn_fbtr_fbpp_expanded_fb_2024_04.tsv.gz",skip=4)
+lkup <- read_tsv("https://s3ftp.flybase.org/releases/FB2026_02/precomputed_files/genes/fbgn_fbtr_fbpp_expanded_fb_2026_02.tsv.gz",skip=4)
 
 lkup <- lkup |> dplyr::select(gene_symbol,gene_ID,polypeptide_ID) |>
   drop_na() |>

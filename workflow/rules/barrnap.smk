@@ -13,8 +13,6 @@ rule barrnap:
         runtime=20,
         mem_mb=16000,
         cpus_per_task=12
-    singularity:
-        config.get("BARRNAP_CONTAINER")
     shell:
         """
         barrnap --threads {resources.cpus_per_task} --kingdom euk --outseq {output.fa} {input} > {output.gff}
@@ -40,8 +38,6 @@ rule make_rrna_lookup:
         runtime=10,
         mem_mb=8000,
         cpus_per_task=1,
-    conda:
-        "../envs/egdb.yaml"
     script:
         "../scripts/barrnap/make_rrna_lookup.R"
 

@@ -12,8 +12,6 @@ rule trnascan:
         runtime=60,
         mem_mb=20000,
         cpus_per_task=1
-    singularity:
-        config.get("TRNASCAN_CONTAINER")
     shell:
         """
         tRNAscan-SE -E -o {output.res} -m {output.stats} {input.fa}
@@ -42,8 +40,6 @@ rule extract_trna_fasta:
         runtime=10,
         mem_mb=10000,
         cpus_per_task=1
-    singularity:
-        config.get("BEDTOOLS_CONTAINER")
     shell:
         """
         bedtools getfasta -s -fi {input.fa} -fo {output.fa} -bed {input.bed}
@@ -65,8 +61,6 @@ rule make_trna_lookup:
         runtime=10,
         mem_mb=8000,
         cpus_per_task=1,
-    conda:
-        "../envs/egdb.yaml"
     script:
         "../scripts/trnascan/make_trna_lookup.R"
 

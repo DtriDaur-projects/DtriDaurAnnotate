@@ -6,8 +6,6 @@ rule ncbi_datasets_dl_for_orthofinder:
     params:
         acc = lambda wc: config.get("ANNOTATIONS_FOR_ORTHOFINDER").get(wc.other_species)
     shadow: "minimal" # critical!
-    conda:
-        "../envs/datasets.yaml"
     resources:
         runtime=6,
         mem_mb=12000,
@@ -28,8 +26,6 @@ rule get_other_species_representatives_for_orthofinder:
     output:
         tsv = "results/orthofinder/representatives/{other_species}.lkup.tsv",
         faa = "results/orthofinder/representatives/{other_species}.faa"
-    conda:
-        "../envs/egdb.yaml"
     resources:
         runtime=6,
         mem_mb=12000,
@@ -46,8 +42,6 @@ rule get_representative_peptides:
         runtime=20,
         mem_mb=8000,
         cpus_per_task=1,
-    conda:
-        "../envs/egdb.yaml"
     script:
         "../scripts/annotation/get_representative_peptides.R"
 
@@ -61,8 +55,8 @@ rule orthofinder:
         runtime=60*6,
         mem_mb=16000,
         cpus_per_task=64,
-    singularity:
-        config.get("ORTHOFINDER_CONTAINER"),
+    container:
+        config.get("ORTHOFINDER_CONTAINER")
     log:
         "results/logs/orthofinder/orthofinder.log"
     shell:
@@ -73,87 +67,82 @@ rule orthofinder:
         """
 
 
-# rule find_equivs_orthofinder:
-#     """
-#     get dmel orthologs for each gene for pathway analysis, etc.
-#     also export an intermediate file that is a reshaped version of the orthofinder HOGs output
-#     """
-#     input:
-#         og = rules.orthofinder.output.odir,
-#     output:
-#         tsv = "results/orthofinder/dmel_equivs.orthofinder.tsv.gz",
-#         orthogroups = "results/orthofinder/orthogroups.tsv.gz",
-#     resources:
-#         runtime=10,
-#         mem_mb=8000,
-#         cpus_per_task=1,
-#     conda:
-#         "../envs/egdb.yaml"
-#     script:
-#         "../scripts/annotation/get_dmel_equivs.R"
+rule find_equivs_orthofinder:
+    """
+    get dmel orthologs for each gene for pathway analysis, etc.
+    also export an intermediate file that is a reshaped version of the orthofinder HOGs output
+    """
+    input:
+        og = rules.orthofinder.output.odir,
+    output:
+        tsv = "results/orthofinder/dmel_equivs.orthofinder.tsv.gz",
+        orthogroups = "results/orthofinder/orthogroups.tsv.gz",
+    resources:
+        runtime=10,
+        mem_mb=8000,
+        cpus_per_task=1,
+    script:
+        "../scripts/annotation/get_dmel_equivs.R"
 
-# rule find_gene_lookup_table:
-#     input:
-#         daur = expand(rules.rename_braker_gtf.output.gtf,species="daur"),
-#         dtri = expand(rules.rename_braker_gtf.output.gtf,species="dtri"),
-#         og = rules.orthofinder.output.odir,
-#     output:
-#         tsv = "results/orthofinder/gene_lookup.tsv.gz",
-#     resources:
-#         runtime=10,
-#         mem_mb=8000,
-#         cpus_per_task=1,
-#     conda:
-#         "../envs/egdb.yaml"
-#     script:
-#         "../scripts/annotation/get_gene_lookup.R"
+rule find_gene_lookup_table:
+    input:
+        daur = expand(rules.rename_braker_gtf.output.gtf,species="daur"),
+        dtri = expand(rules.rename_braker_gtf.output.gtf,species="dtri"),
+        og = rules.orthofinder.output.odir,
+    output:
+        tsv = "results/orthofinder/gene_lookup.tsv.gz",
+    resources:
+        runtime=10,
+        mem_mb=8000,
+        cpus_per_task=1,
+    script:
+        "../scripts/annotation/get_gene_lookup.R"
 
-# rule find_dmel_equivs_easysearch:
-#     input:
-#         peps = expand(rules.get_representative_peptides.output.fa,species=SP),
-#     output:
-#         tsv = "results/dmel_equivs/dmel_equivs_easysearch.unfilt.tsv",
-#         dmel = "results/dmel_equivs/dmel_fb_peps.fa",
-#     resources:
-#         runtime=20,
-#         mem_mb=16000,
-#         cpus_per_task=12,
-#     threads: 12
-#     singularity:
-#         config.get("MMSEQS2_CONTAINER")
-#     params:
-#         dmel = config.get("DMEL_FLYBASE_PEPTIDES"),
-#     shell:
-#         """
-#         wget -O- {params.dmel} | gunzip -c > {output.dmel}
-#         mmseqs easy-search {input.peps} \
-#             {output.dmel} \
-#             {output.tsv} \
-#             $(dirname {output.tsv})/tmp \
-#             --format-mode 4 \
-#             --format-output query,target,fident,alnlen,mismatch,gapopen,qstart,qend,tstart,tend,evalue,bits,tlen,tcov \
-#             --threads {threads}
-#         """
+rule find_dmel_equivs_easysearch:
+    input:
+        peps = expand(rules.get_representative_peptides.output.fa,species=SP),
+    output:
+        tsv = "results/dmel_equivs/dmel_equivs_easysearch.unfilt.tsv",
+        dmel = "results/dmel_equivs/dmel_fb_peps.fa",
+    resources:
+        runtime=20,
+        mem_mb=16000,
+        cpus_per_task=12,
+    threads: 12
+    params:
+        dmel = config.get("DMEL_FLYBASE_PEPTIDES"),
+    shell:
+        """
+        wget -O- {params.dmel} | gunzip -c > {output.dmel}
+        mmseqs easy-search {input.peps} \
+            {output.dmel} \
+            {output.tsv} \
+            $(dirname {output.tsv})/tmp \
+            --format-mode 4 \
+            --format-output query,target,fident,alnlen,mismatch,gapopen,qstart,qend,tstart,tend,evalue,bits,tlen,tcov \
+            --threads {threads}
+        """
 
-# rule find_best_dmel_equivs_easysearch:
-#     input:
-#         tsv = rules.find_dmel_equivs_easysearch.output.tsv,
-#         daur =expand(rules.get_representative_peptides.output.fa,species="daur"),
-#         dtri =expand(rules.get_representative_peptides.output.fa,species="dtri"),
-#     output:
-#         tsv = "results/dmel_equivs/dmel_equivs_easysearch.best.tsv.gz",
-#         daur_dmel_equivs = "results/dmel_equivs/daur_representative_with_dmel_equivs.fa",
-#         dtri_dmel_equivs = "results/dmel_equivs/dtri_representative_with_dmel_equivs.fa",
-#     resources:
-#         runtime=10,
-#         mem_mb=8000,
-#         cpus_per_task=1,
-#     conda:
-#         "../envs/egdb.yaml"
-#     script:
-#         "../scripts/annotation/find_best_dmel_equivs_easysearch.R"
+rule find_best_dmel_equivs_easysearch:
+    input:
+        tsv = rules.find_dmel_equivs_easysearch.output.tsv,
+        daur =expand(rules.get_representative_peptides.output.fa,species="daur"),
+        dtri =expand(rules.get_representative_peptides.output.fa,species="dtri"),
+    output:
+        tsv = "results/dmel_equivs/dmel_equivs_easysearch.best.tsv.gz",
+        daur_dmel_equivs = "results/dmel_equivs/daur_representative_with_dmel_equivs.fa",
+        dtri_dmel_equivs = "results/dmel_equivs/dtri_representative_with_dmel_equivs.fa",
+    resources:
+        runtime=10,
+        mem_mb=8000,
+        cpus_per_task=1,
+    script:
+        "../scripts/annotation/find_best_dmel_equivs_easysearch.R"
 
 
 rule collect_orthology:
     input:
         expand(rules.orthofinder.output,species=SP),
+        rules.find_gene_lookup_table.output,
+        rules.find_equivs_orthofinder.output,
+        rules.find_best_dmel_equivs_easysearch.output,

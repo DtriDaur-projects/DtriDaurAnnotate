@@ -4,17 +4,17 @@ library(plyranges)
 # ------------------------------------------------------------------------------
 # gene lookups
 # ------------------------------------------------------------------------------
-daur_tx <- read_gff(ifelse(exists("snakemake"),snakemake@input$daur,"~/amarel-matt/DtriDaurMain/y-chrom-drafter/results/annotation/braker-renamed/daur.braker.gtf"))
-dtri_tx <- read_gff(ifelse(exists("snakemake"),snakemake@input$dtri, "~/amarel-matt/DtriDaurMain/y-chrom-drafter/results/annotation/braker-renamed/dtri.braker.gtf"))
+daur_tx <- read_gff(ifelse(exists("snakemake"),snakemake@input$daur,"results/braker3/daur.braker.filt.gtf"))
+dtri_tx <- read_gff(ifelse(exists("snakemake"),snakemake@input$dtri, "results/braker3/dtri.braker.filt.gtf"))
 
 daur_genes <- daur_tx |> filter(type == "gene")
 dtri_genes <- dtri_tx |> filter(type == "gene")
 
 orthofinder <- ifelse(exists("snakemake"),
        snakemake@input$og,
-       "~/amarel-matt/DtriDaurMain/y-chrom-drafter/results/annotation/orthofinder/output/")
+       "results/orthofinder/orthofinder/")
 
-orthofinder <- orthofinder |> paste0("/Results*/Phylogenetic_Hierarchical_Orthogroups/N0.tsv") |> Sys.glob() |> pluck(1)
+orthofinder <- orthofinder |> paste0("/Phylogenetic_Hierarchical_Orthogroups/N0.tsv") |> Sys.glob() |> pluck(1)
 
 message("Reading orthofinder file: ",orthofinder)
 
